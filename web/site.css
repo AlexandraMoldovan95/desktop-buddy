@@ -109,6 +109,13 @@ footer { padding: 28px 0 44px; color: var(--muted); font-size: 14px; border-top:
 .footer-line + .footer-line { margin-top: 4px; }   /* second line: who built it, with a link to the case study */
 .footer-line a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
+/* Privacy page (privacy.html): one readable column of text. */
+main.privacy-text { max-width: 760px; padding: 24px 0 56px; }
+.privacy-text h2 { font-size: 21px; margin: 28px 0 6px; }
+.privacy-text p { color: var(--muted); line-height: 1.65; margin: 0 0 12px; }
+.privacy-text p a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.privacy-date { font-size: 14px; margin-top: 22px; }
+
 /* "Back to top": a round button in the bottom-right corner, by the scrollbar, 100px up so
    Netlify's badge (up to 92px tall, bottom right) never covers it. site.js shows it only on a
    page at least two screens tall, after half a screen of scrolling. */
