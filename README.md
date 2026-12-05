@@ -85,4 +85,4 @@ The code was written in pair-programming with Claude (Anthropic's AI assistant).
 
 ## License
 
-[MIT](LICENSE) © 2026 Desktop Buddy
+[MIT](LICENSE) © 2026 Alexandra Moldovan

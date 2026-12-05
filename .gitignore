@@ -20,3 +20,8 @@ desktop.ini
 
 # Netlify CLI local state
 .netlify/
+
+# Local secrets (API keys, tokens): never committed
+.env
+.env.*
+!.env.example
