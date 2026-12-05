@@ -2,6 +2,12 @@
 
 All notable changes to Desktop Buddy (Portfolio Edition). Dates are day.month.year.
 
+## Unreleased (presentation page only; the app is unchanged)
+
+- Every picture on the presentation page opens large: a magnifier button in its corner, or a click on the picture, opens it over a dark backdrop with its description and a link to the full-size file. Esc, the close button or a click beside it closes it, and it works from the keyboard too (6.12.2026).
+- The statistics and the 27-shapes pictures now have a light and a dark version too, so every picture on the page follows its theme. The statistics come from the web demo's Statistics window; the shapes are drawn again with the app's own drawing code, on 7 × 4 so the magnifier covers nothing, each with a colour and accessory the app offers and under the name it shows in Settings (Rounded square, Kitty, Teddy bear, Coffee mug were Squircle, Cat, Bear, Mug) (6.12.2026).
+- The top bar stays in view while scrolling, like on the other project sites, and the menu's jumps stop just below it (6.12.2026).
+
 ## 1.16.2 (28.11.2026)
 
 - Security updates for Dependabot alerts: **Electron 44.11.5** (was 44.4.5) and **nodemailer 10.6.1** (was 10.0.13), inside the same major versions (24.11.2026).

@@ -24,13 +24,19 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* The menu's jumps land below the sticky bar: site.js keeps --top-h at the bar's real height
+   (it wraps to more lines on a narrow phone); 76px is the one-line bar, for a page without the script. */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--top-h, 76px) + 12px); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent); }
-main, .top, footer { width: min(1180px, 100% - 32px); margin-inline: auto; }
+main, footer { width: min(1180px, 100% - 32px); margin-inline: auto; }
 
-.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
+/* The top bar stays in view while scrolling, like on the other project sites. It spans the whole
+   window (with the page's background, so nothing shows through at the sides) and keeps its
+   content in the same 1180px column as the page. */
+.top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px max(16px, calc((100% - 1180px) / 2)); flex-wrap: wrap; background: var(--bg); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
 .top-end { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .top nav { display: flex; gap: 18px; flex-wrap: wrap; }
@@ -85,7 +91,9 @@ section { padding: 32px 0; }
 
 .features { display: flex; flex-direction: column; gap: 28px; }
 .feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-.feature:nth-of-type(even) img { order: 2; }
+/* Every other feature has its picture on the right. site.js puts each picture in a .zoom-wrap
+   (for the magnifier), so the order goes on the wrap; a bare img is kept in case the script doesn't run. */
+.feature:nth-of-type(even) > img, .feature:nth-of-type(even) > .zoom-wrap { order: 2; }
 .feature img { border-radius: 10px; border: 1px solid var(--line); }
 /* A picture with a light and a dark version (the app's windows have both themes): the one
    that doesn't match the page's theme is hidden, and with loading="lazy" never downloaded. The
@@ -129,9 +137,41 @@ main.privacy-text { max-width: 760px; padding: 24px 0 56px; }
 .to-top svg { width: 20px; height: 20px; }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; transform: none; } }
 
+/* Pictures open large (site.js): a magnifier button in each picture's corner, and the enlarged
+   picture in a <dialog> over a dark backdrop, the same in both themes. */
+.zoom-wrap { position: relative; display: block; }
+.zoom-wrap img { cursor: zoom-in; }
+.zoom-btn { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center; border-radius: 50%; cursor: zoom-in;
+  background: var(--card); color: var(--accent); border: 2px solid var(--accent); box-shadow: 0 8px 22px -10px rgba(29, 27, 46, .45); }
+.zoom-btn:hover { filter: brightness(1.08); }
+.zoom-btn:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.zoom-btn svg { width: 20px; height: 20px; }
+.zoom-dialog { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 64px 16px 24px;
+  border: 0; background: transparent; box-sizing: border-box; }
+.zoom-dialog[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.zoom-dialog::backdrop { background: rgba(14, 12, 24, .88); }
+.zoom-img { max-width: min(96vw, 1800px); max-height: calc(100vh - 170px); height: auto; object-fit: contain;
+  border-radius: 10px; box-shadow: 0 12px 40px rgba(0, 0, 0, .5); }
+.zoom-caption { margin: 0; max-width: 64ch; text-align: center; font-size: 15px; color: #ECEBF5; }
+.zoom-full { font-size: 14px; color: #ECEBF5; text-decoration: underline; text-underline-offset: 3px; }
+.zoom-close { position: fixed; top: 14px; right: 14px; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .35); background: rgba(20, 18, 30, .75); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.zoom-close:focus-visible, .zoom-full:focus-visible { outline: 3px solid #A792F7; outline-offset: 2px; }
+html.zoom-open { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) { .zoom-dialog[open] .zoom-img { animation: zoom-in .2s ease-out; } }
+@keyframes zoom-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+
+/* On a phone the sticky bar wraps to two lines: tighter spacing keeps it short. */
+@media (max-width: 600px) {
+  .top { padding-block: 8px; gap: 4px 12px; }
+  .top-end { gap: 10px; }
+  .top nav { gap: 2px 14px; font-size: 15px; }
+  .theme-toggle { width: 36px; height: 36px; }
+}
 @media (max-width: 900px) {
   .hero, .feature { grid-template-columns: 1fr; }
-  .feature:nth-of-type(even) img { order: 0; }
+  .feature:nth-of-type(even) > img, .feature:nth-of-type(even) > .zoom-wrap { order: 0; }
   .role-grid { grid-template-columns: 1fr; }
   .demo-frame iframe { height: 700px; }
 }
