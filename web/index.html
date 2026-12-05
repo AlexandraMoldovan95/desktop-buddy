@@ -46,16 +46,16 @@
     <div class="hero-text">
       <p class="eyebrow">Windows desktop app · Electron · <span class="version"></span></p>
       <h1>A desktop buddy that films your app tests for you</h1>
-      <p class="lead">It records <b>only the app you are testing</b>, starts and stops by itself, and turns the run into <b>short MP4 clips</b> for a portfolio. Plus a focus timer with statistics, notes with reminders, a clipboard history that skips secrets, and screenshots you can draw on. Works offline.</p>
+      <p class="lead">It records <b>only the app you are testing</b>, starts and stops by itself, and turns the run into <b>short MP4 clips</b> for a portfolio. It also has a focus timer, notes with reminders, a clipboard history that skips passwords, and screenshots you can draw on.</p>
       <div class="cta">
         <a class="btn primary" href="#demo">Try it in your browser</a>
         <a class="btn repo-link" href="#" hidden>Code on GitHub</a>
         <a class="btn download-link" href="#" hidden>Download for Windows</a>
       </div>
       <ul class="facts">
-        <li><b>295</b> unit tests</li>
+        <li><b>Works offline</b>, no account</li>
+        <li><b>Free</b> and open source</li>
         <li><b>72</b> test cases, all passed</li>
-        <li><b>~145</b> audit findings fixed</li>
       </ul>
     </div>
     <img class="hero-img shot-light" src="media/hero-light.png" alt="The buddy with its recording flag, the panel while recording, and the 30-day statistics" width="1677" height="866" loading="lazy">
@@ -65,12 +65,12 @@
   <section class="demo" id="demo" aria-labelledby="demo-title">
     <div class="section-head">
       <h2 id="demo-title">Play with it</h2>
-      <p>This is the app's <b>real interface</b>, running in your browser on made-up data. <b>Click the buddy</b> to open it, drag it around, stroke it with the mouse, right-click it. Record the sample window, start the timer, write a note, change the buddy's look. Nothing leaves your browser.</p>
+      <p>This is the app's <b>own interface</b>, running in your browser on made-up data. <b>Click the buddy</b> to open it, drag it around, stroke it with the mouse, right-click it. Record the sample window, start the timer, write a note, change the buddy's look. Nothing leaves your browser.</p>
     </div>
     <div class="demo-frame">
       <iframe src="app/demo/demo.html" title="Desktop Buddy live demo" loading="lazy" allow="clipboard-write; clipboard-read"></iframe>
     </div>
-    <p class="demo-note">In the desktop app the buddy floats over all your windows and the recorder really captures them. A browser can't do either, so here they are simulated; everything else is the same code as the app.</p>
+    <p class="demo-note">In the desktop app the buddy floats over all your windows and the recorder captures them. A browser can't do either, so here they are simulated; everything else is the same code as the app.</p>
   </section>
 
   <section class="features" id="features" aria-labelledby="features-title">
@@ -86,7 +86,7 @@
     <article class="feature">
       <img src="media/stats-30-days.png" alt="Statistics: the last 30 days as a calendar heatmap and the most used apps" loading="lazy">
       <div>
-        <h3>A focus timer with honest statistics</h3>
+        <h3>A focus timer that only counts work</h3>
         <p>Time your work, see each day's timeline and the last 30 days, with the apps you used. Pauses, sleep and clock changes never count as work.</p>
       </div>
     </article>
@@ -116,11 +116,11 @@
       </div>
       <div class="card">
         <h3>Quality</h3>
-        <p>Two rounds of adversarial audits with parallel AI reviewers (robustness, security, performance on a 4 GB PC, beginner UX) found about 140 issues, and a third confirmation round found no serious ones; each fix came with a test. Then a manual test plan in standard QA format: <b>72 test cases</b> and a defect log, all run on Windows.</p>
+        <p>AI reviewers checked the app in three rounds for crashes, data loss, security and slow spots on a weak PC, and I turned their findings into bugs to fix; the last round found only small issues. Then I wrote a manual test plan in standard QA format: <b>72 test cases</b> and a bug log, and all the cases passed.</p>
       </div>
       <div class="card">
         <h3>How it was built</h3>
-        <p>The code was written in pair-programming with an AI assistant (Claude). Vanilla JavaScript on Electron, no framework, strict security (sandboxed pages, no network except sending email), and logic kept in small tested modules. That is also why this demo can run the app's real pages.</p>
+        <p>Claude Cowork, in the Claude desktop app, wrote the code, with later changes in Claude Code; I set the rules and checked the result. Plain JavaScript on Electron, with strict security: sandboxed pages, and no network use except sending email. The logic is in small tested modules, which is also why this demo can run the app's own screens.</p>
       </div>
     </div>
   </section>
@@ -128,6 +128,7 @@
 
 <footer>
   <p class="footer-line">Desktop Buddy · MIT license</p>
+  <p class="footer-line">Built by Alexandra Moldovan with Claude Cowork and Claude Code · <a href="https://alexandra-moldovan.netlify.app/projects/desktop-buddy.html">Case study</a></p>
 </footer>
 <button type="button" class="to-top" id="toTop" aria-label="Back to top" title="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>

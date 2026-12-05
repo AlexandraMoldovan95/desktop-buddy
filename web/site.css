@@ -106,6 +106,8 @@ section { padding: 32px 0; }
 /* The footer: the name, centred. */
 footer { padding: 28px 0 44px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 32px; text-align: center; }
 .footer-line { margin: 0; }
+.footer-line + .footer-line { margin-top: 4px; }   /* second line: who built it, with a link to the case study */
+.footer-line a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* "Back to top": a round button in the bottom-right corner, by the scrollbar, 100px up so
    Netlify's badge (up to 92px tall, bottom right) never covers it. site.js shows it only on a
