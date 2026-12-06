@@ -35,7 +35,7 @@ A deeper walkthrough, with diagrams, is in **[`docs/ARCHITECTURE.md`](ARCHITECTU
 - **The app's real pages** (buddy, panel, statistics) are copied unchanged. One extra script, `web/app/demo/shim.js`, stands in for Electron: the page's **own preload** (`src/preload/*.js`) then runs as usual and calls `require('electron')`, which returns objects that forward to the demo host instead of IPC.
 - **The main-process logic is bundled as it is**: `SessionManager`, `ProgressTracker`, `BuddyMood`, `ReminderScheduler`, notes, the clipboard secret filter, settings validation and email composing. `fs`, `path`, `crypto` and the JSON store get small in-memory stand-ins.
 - `web/app/demo/host.js` plays the main process: same channel names as `src/main/ipc.js`. What a browser can't do (record other windows, float over the desktop, send email) is simulated or explained.
-- `tests/web-demo.test.js` fails if a preload channel has no demo answer, so the demo keeps up with the app. The pages keep their strict CSP; the Theme setting works through `[data-theme]` copies of the dark rules.
+- `tests/web-demo.test.js` fails if a preload channel has no demo answer, so the demo keeps up with the app. The pages keep their strict CSP; the Theme setting works through `[data-theme]` copies of the dark rules. `netlify.toml` adds a CSP header on top of each page's `<meta>` CSP (the browser applies both), for what a `<meta>` can't do: `frame-ancestors 'self'` and `upgrade-insecure-requests`.
 
 ## Security and privacy
 
