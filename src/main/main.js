@@ -291,6 +291,7 @@ function start() {
 
   app.whenReady().then(() => {
     permissions.hardenAll({ app, session }, (m) => console.log(m));
+    permissions.guardAllWebContents(app);   // before any window: no page navigates, redirects or opens windows
     const dir = app.getPath('userData');
     let settingsMigrated = false;   // old file (no uiMode) or removed AI keys: rewrite it soon, so the old API key leaves the disk
     const freshSettings = {};       // r2 L2: marks "started from defaults" (no usable settings file)

@@ -47,4 +47,25 @@ function hardenAll({ app, session }, log) {
   app.on('session-created', (ses) => apply(ses, 'other'));
 }
 
-module.exports = { ALLOWED, allowed, harden, hardenAll };
+/**
+ * No page goes anywhere else (security review, 6.12.2026). windows.js's lockDown() already blocks
+ * navigation and new windows on our own windows; this applies the same rules, plus redirects, frame
+ * navigation and <webview>, to every webContents the app ever creates, including any lockDown() never sees.
+ * Programmatic loads (loadFile, reload) are not affected: these events fire only for page-initiated ones.
+ */
+function guardWebContents(wc) {
+  const deny = (e) => e.preventDefault();
+  wc.on('will-navigate', deny);
+  wc.on('will-redirect', deny);
+  // the main frame is covered by will-navigate; this one stops a frame inside a page (none today)
+  wc.on('will-frame-navigate', (e) => { if (!e.isMainFrame) e.preventDefault(); });
+  wc.on('will-attach-webview', deny);
+  wc.setWindowOpenHandler(() => ({ action: 'deny' }));
+}
+
+/** Call once, before any window is created. */
+function guardAllWebContents(app) {
+  app.on('web-contents-created', (_e, wc) => guardWebContents(wc));
+}
+
+module.exports = { ALLOWED, allowed, harden, hardenAll, guardWebContents, guardAllWebContents };

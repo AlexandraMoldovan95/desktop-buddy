@@ -48,6 +48,43 @@ test('any other session gets nothing', async () => {
   for (const perm of ['fullscreen', 'media', 'geolocation']) assert.equal(await ask(ses, perm), false);
 });
 
+// A stand-in webContents: records the handlers, and fires an event the way Electron does.
+function fakeWebContents() {
+  const handlers = {};
+  return {
+    handlers,
+    on: (ev, fn) => { (handlers[ev] = handlers[ev] || []).push(fn); },
+    setWindowOpenHandler: (fn) => { handlers.windowOpen = fn; },
+    fire(ev, props = {}) {
+      const e = { ...props, prevented: false, preventDefault() { this.prevented = true; } };
+      for (const fn of handlers[ev] || []) fn(e);
+      return e.prevented;
+    },
+  };
+}
+
+test('guardWebContents: no navigation, redirect, frame navigation, webview or new window', () => {
+  const wc = fakeWebContents();
+  P.guardWebContents(wc);
+  assert.equal(wc.fire('will-navigate', { url: 'https://example.com/' }), true);
+  assert.equal(wc.fire('will-redirect', { url: 'https://example.com/' }), true);
+  assert.equal(wc.fire('will-frame-navigate', { url: 'https://example.com/', isMainFrame: false }), true, 'a frame inside the page');
+  assert.equal(wc.fire('will-frame-navigate', { url: 'https://example.com/', isMainFrame: true }), false, 'main frame: will-navigate decides');
+  assert.equal(wc.fire('will-attach-webview'), true);
+  assert.deepEqual(wc.handlers.windowOpen({ url: 'https://example.com/' }), { action: 'deny' });
+});
+
+test('guardAllWebContents guards every webContents created later, not only our windows', () => {
+  let created;
+  const app = { on: (ev, fn) => { assert.equal(ev, 'web-contents-created'); created = fn; } };
+  P.guardAllWebContents(app);
+  const wc = fakeWebContents();
+  created({}, wc);
+  assert.equal(wc.fire('will-navigate', { url: 'file:///elsewhere.html' }), true);
+  assert.equal(wc.fire('will-redirect', { url: 'https://example.com/' }), true);
+  assert.deepEqual(wc.handlers.windowOpen({ url: 'https://example.com/' }), { action: 'deny' });
+});
+
 test('hardenAll covers default, recorder, shot and sessions created later', () => {
   const made = {};
   const session = { defaultSession: fakeSession(), fromPartition: (p) => (made[p] = made[p] || fakeSession()) };

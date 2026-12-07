@@ -23,7 +23,7 @@
 |---|---|
 | **What** | Desktop app for Windows 10/11 · Electron 44, vanilla JavaScript (no framework, no bundler) · MIT |
 | **My role** | Product idea, UX and visual design, feature specs, QA (72 test cases, defect log) and the audits. The code was written in pair-programming with an AI assistant (Claude): see [How it was built](#how-it-was-built). |
-| **Quality** | 295 unit tests · ESLint + CI on Windows (GitHub Actions) · 72 test cases, all passed (48 run by hand on Windows, 24 automated) · three audit rounds, ~145 issues fixed (the last round found no critical or high issues) |
+| **Quality** | 297 unit tests · ESLint + CI on Windows (GitHub Actions) · 72 test cases, all passed (48 run by hand on Windows, 24 automated) · three audit rounds, ~145 issues fixed (the last round found no critical or high issues) |
 | **Status** | v1.16.2 · English UI with a beginner **simple mode** and a first-run tour · not code-signed, so SmartScreen asks once |
 
 ## Why it exists
@@ -53,7 +53,7 @@ More pictures and every feature in detail: **[docs/FEATURES.md](docs/FEATURES.md
 - **Recording a window that closes and reopens stays one video**: the window is drawn onto a canvas and the canvas is recorded, so a new window stream is swapped in underneath without `MediaRecorder` noticing.
 - **Clips without ffmpeg**: the range is replayed and re-encoded in real time with `MediaRecorder`, so the installer stays small.
 - **Data never lost**: atomic saves with fsync, a backup of the last good version, and a file the app can't read is never overwritten.
-- **Secure by default**: sandboxed pages with a strict CSP, IPC accepted only from the app's own windows, secrets encrypted with Windows DPAPI, and **no network except sending email** (a test fails on any other network call).
+- **Secure by default**: sandboxed pages with a strict CSP that can't navigate away or open windows, IPC accepted only from the app's own windows, secrets encrypted with Windows DPAPI, and **no network except sending email** (a test fails on any other network call).
 - **Built for weak PCs**: a power saver for 4 GB / dual-core machines, no endless animations, the buddy shows up first.
 - **A live demo from the same code**: the app's real pages also run in a browser. A small stand-in replaces the Electron preload, and the app's own logic modules (sessions, XP, notes, the secret filter, settings validation) are bundled as they are, so the demo can't drift from the app.
 
@@ -68,12 +68,12 @@ npm install      # Electron, electron-builder, nodemailer
 npm start        # run in development
 npm run demo     # run on 30 days of made-up data (for screenshots; real data untouched)
 npm run site     # build the presentation page + the live web demo into site/ (for Netlify)
-npm test         # 295 unit tests
+npm test         # 297 unit tests
 npm run lint     # ESLint (also runs in CI before the tests)
 npm run dist     # build the installer: dist/Desktop Buddy Portfolio Setup 1.16.2.exe
 ```
 
-On a Windows machine without Developer Mode (or admin rights), 3 of the 295 tests fail with `EPERM`: they create a symlink to check that the app refuses it, and Windows doesn't let them create one. CI on GitHub's Windows runner can, and passes all 295.
+On a Windows machine without Developer Mode (or admin rights), 3 of the 297 tests fail with `EPERM`: they create a symlink to check that the app refuses it, and Windows doesn't let them create one. CI on GitHub's Windows runner can, and passes all 297.
 
 The installer isn't code-signed: SmartScreen asks once (*More info → Run anyway*). To record, open the **Video** tab → *Record a window*.
 

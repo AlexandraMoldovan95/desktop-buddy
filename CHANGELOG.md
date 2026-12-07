@@ -2,7 +2,11 @@
 
 All notable changes to Desktop Buddy (Portfolio Edition). Dates are day.month.year.
 
-## Unreleased (presentation page only; the app is unchanged)
+## Unreleased
+
+- Security: no page can navigate away, follow a redirect, load another page inside a frame, attach a `<webview>` or open a window. The rule is on every webContents the app creates (`app.on('web-contents-created')` in `permissions.js`), not only on the app's own windows, which `lockDown()` already covered. Found by the security review of 6.12.2026 (low risk: the app loads no remote content). 2 new tests, 297 unit tests; also checked in a real Electron with hidden windows, and with the guard switched off the same page did navigate away (7.12.2026).
+
+Presentation page:
 
 - Every picture on the presentation page opens large: a magnifier button in its corner, or a click on the picture, opens it over a dark backdrop with its description and a link to the full-size file. Esc, the close button or a click beside it closes it, and it works from the keyboard too (6.12.2026).
 - The statistics and the 27-shapes pictures now have a light and a dark version too, so every picture on the page follows its theme. The statistics come from the web demo's Statistics window; the shapes are drawn again with the app's own drawing code, on 7 × 4 so the magnifier covers nothing, each with a colour and accessory the app offers and under the name it shows in Settings (Rounded square, Kitty, Teddy bear, Coffee mug were Squircle, Cat, Bear, Mug) (6.12.2026).
