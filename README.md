@@ -22,7 +22,7 @@
 | | |
 |---|---|
 | **What** | Desktop app for Windows 10/11 · Electron 44, vanilla JavaScript (no framework, no bundler) · MIT |
-| **My role** | Product idea, UX and visual design, feature specs, QA (72 test cases, defect log) and the audits. The code was written in pair-programming with an AI assistant (Claude): see [How it was built](#how-it-was-built). |
+| **My role** | Product idea, UX and visual design, feature specs, QA (72 test cases, defect log) and the audits. The code was written with Claude, Anthropic's AI agent: see [How it was built](#how-it-was-built). |
 | **Quality** | 297 unit tests · ESLint + CI on Windows (GitHub Actions) · 72 test cases, all passed (48 run by hand on Windows, 24 automated) · three audit rounds, ~145 issues fixed (the last round found no critical or high issues) |
 | **Status** | v1.16.2 · English UI with a beginner **simple mode** and a first-run tour · not code-signed, so SmartScreen asks once |
 
@@ -81,7 +81,7 @@ The installer isn't code-signed: SmartScreen asks once (*More info → Run anywa
 
 I own the product: I picked the problem (filming AI test runs of my own apps), wrote the requirements, made the UX calls and tested on Windows. Some of those calls: match windows by **title** (every Python app shows up as "Python"), **remove GIF export** after its text proved unreadable, **remove the spellchecker** because Electron downloaded dictionaries and broke the offline rule, and **remove an unfinished AI tab** rather than ship a placeholder.
 
-The code was written in pair-programming with Claude (Anthropic's AI assistant). Before release I ran **two rounds of adversarial audits** (and a third, confirmation round that found no critical or high issues) with parallel AI reviewers (robustness, media, security, performance on a 4 GB / HDD PC, code review, hiring-manager and beginner views). They found about 140 issues, from data loss when antivirus locks a file to a recording that could end up empty; each fix came with a test. Then I wrote and ran a **manual test plan** on Windows ([72 test cases and a defect log](docs/qa/Desktop-Buddy-Test-Cases.xlsx)).
+The code was written with Claude, Anthropic's AI agent: Claude Cowork first, Claude Code for later changes. Before release I ran **two rounds of adversarial audits** (and a third, confirmation round that found no critical or high issues) with parallel AI reviewers (robustness, media, security, performance on a 4 GB / HDD PC, code review, hiring-manager and beginner views). They found about 140 issues, from data loss when antivirus locks a file to a recording that could end up empty; each fix came with a test. Then I wrote and ran a **manual test plan** on Windows ([72 test cases and a defect log](docs/qa/Desktop-Buddy-Test-Cases.xlsx)).
 
 ## License
 
